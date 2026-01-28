@@ -123,11 +123,12 @@ def test_pipeline_not_pipeline():
 def test_xgboost_classifier_detection():
     try:
         import xgboost as xgb
-    except ImportError:
-        pytest.skip("xgboost not installed")
+        xgb.XGBClassifier()
+    except (ImportError, Exception):
+        pytest.skip("xgboost not available")
     X = np.random.RandomState(42).randn(80, 3)
     y = (X[:, 0] > 0).astype(int)
-    model = xgb.XGBClassifier(n_estimators=5, random_state=42, use_label_encoder=False, eval_metric="logloss")
+    model = xgb.XGBClassifier(n_estimators=5, random_state=42, eval_metric="logloss")
     model.fit(X, y)
     info = inspect_model(model)
     assert "XGBoost" in info.model_type
@@ -138,8 +139,9 @@ def test_xgboost_classifier_detection():
 def test_xgboost_regressor_detection():
     try:
         import xgboost as xgb
-    except ImportError:
-        pytest.skip("xgboost not installed")
+        xgb.XGBRegressor()
+    except (ImportError, Exception):
+        pytest.skip("xgboost not available")
     X = np.random.RandomState(42).randn(80, 3)
     y = X[:, 0] * 2 + X[:, 1]
     model = xgb.XGBRegressor(n_estimators=5, random_state=42)
