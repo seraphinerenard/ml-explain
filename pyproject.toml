@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ml-explain"
+version = "1.0.0"
+description = "ML model explainability tool that generates complete reports with SHAP, feature importance, and LLM-generated narratives."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Seraphine Renard" },
+]
+keywords = ["machine-learning", "explainability", "shap", "xai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "scikit-learn>=1.2",
+    "xgboost>=1.7",
+    "shap>=0.42",
+    "matplotlib>=3.6",
+    "seaborn>=0.12",
+    "jinja2>=3.1",
+    "anthropic>=0.18",
+    "click>=8.1",
+    "rich>=13.0",
+    "joblib>=1.2",
+    "numpy>=1.23",
+    "pandas>=1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+ml-explain = "ml_explain.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ml_explain"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
